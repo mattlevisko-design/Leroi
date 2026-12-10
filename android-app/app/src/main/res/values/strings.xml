@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LE ROI STORE</string>
+    <string name="splash_subtitle">Diamants Free Fire &amp; Tournois</string>
+    <string name="back_exit_prompt">Appuyez encore une fois pour quitter LE ROI STORE</string>
+    <string name="error_offline_title">Connexion Internet indisponible</string>
+    <string name="error_offline_desc">Vérifiez votre connexion Wi-Fi ou données mobiles puis réessayez.</string>
+    <string name="error_load_title">Impossible de charger la page</string>
+    <string name="error_retry">Réessayer</string>
+    <string name="error_network_settings">Paramètres réseau</string>
+</resources>

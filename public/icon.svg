@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F1A" />
+      <stop offset="55%" stop-color="#12192B" />
+      <stop offset="100%" stop-color="#0B0F1A" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="50%" stop-color="#FF9500" />
+      <stop offset="100%" stop-color="#FF6B00" />
+    </linearGradient>
+    <linearGradient id="diamond" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#FF8A00" stroke-opacity="0.22" stroke-width="6" />
+  <path d="M128 192 L176 128 L256 176 L336 128 L384 192 L364 232 L148 232 Z" fill="url(#gold)" />
+  <polygon points="256,240 364,240 396,304 256,424 116,304 148,240" fill="url(#diamond)" />
+  <polygon points="256,240 318,304 256,424 194,304" fill="#E0F2FE" fill-opacity="0.35" />
+  <polygon points="148,240 194,304 116,304" fill="#0284C7" fill-opacity="0.45" />
+  <polygon points="364,240 396,304 318,304" fill="#0284C7" fill-opacity="0.45" />
+  <circle cx="176" cy="116" r="12" fill="#FFE066" />
+  <circle cx="256" cy="100" r="14" fill="#FFE066" />
+  <circle cx="336" cy="116" r="12" fill="#FFE066" />
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "Leroi Store",
+  "description": "Boutique officielle de diamants Free Fire et comptes certifiés avec programme Prime 1 à 3, classement hebdomadaire et espace administration entreprise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

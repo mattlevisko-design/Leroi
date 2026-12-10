@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0f1a;
+    color: #f4f6fa;
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Kelly Gaming dark navy ambient canvas */
+.kg-bg {
+  background-color: #0b0f1a;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 15% 0%, rgba(37, 99, 235, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 38% at 88% 4%, rgba(255, 107, 0, 0.12), transparent 62%);
+}
+
+/* Elevated gaming storefront card */
+.kg-panel {
+  background-color: #12192b;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.7);
+}
+
+.kg-card {
+  background-color: #12192b;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.7);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.kg-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* Animated Primary Orange-Amber Action Button (kellygame.shop style) */
+.kg-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff6b00 0%, #ff9500 100%);
+  color: #0b0f1a;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 18px -6px rgba(255, 107, 0, 0.6);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.kg-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.kg-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px -6px rgba(255, 107, 0, 0.75);
+}
+
+.kg-btn-primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.kg-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 3px 10px -4px rgba(255, 107, 0, 0.65);
+}
+
+/* Animated Secondary Blue/Slate Action Button */
+.kg-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  background-color: #172038;
+  color: #f4f6fa;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 0.75rem;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.kg-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-color: #1d2846;
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+.kg-btn-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Animated Accent Blue Button */
+.kg-btn-blue {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.55);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease;
+}
+
+.kg-btn-blue:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.kg-btn-blue:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Tactile micro-animation for ghost, filter, and icon buttons */
+.kg-btn-tactile {
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.kg-btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.kg-btn-tactile:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Cart badge subtle pop on count update */
+@keyframes kgPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.kg-pop {
+  animation: kgPop 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
