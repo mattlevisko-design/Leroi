@@ -1,0 +1,47 @@
+
+name: Build Le Roi Store APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Installer Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Installer Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Trouver le projet Android
+        id: project
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name settings.gradle.kts -print -quit)")
+          echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          echo "Projet trouve : $PROJECT_DIR"
+
+      - name: Compiler APK
+        run: gradle -p "${{ steps.project.outputs.dir }}" assembleDebug
+
+      - name: Recuperer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Le-Roi-Store-APK
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
