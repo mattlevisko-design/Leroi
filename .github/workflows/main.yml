@@ -22,7 +22,9 @@ jobs:
           java-version: '17'
 
       - name: Installer Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Installer Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -31,8 +33,16 @@ jobs:
 
       - name: Trouver le projet Android
         id: project
+        shell: bash
         run: |
-          PROJECT_DIR=$(dirname "$(find . -name settings.gradle.kts -print -quit)")
+          PROJECT_FILE=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path './.gradle/*' -print -quit)
+
+          if [ -z "$PROJECT_FILE" ]; then
+            echo "ERREUR : Aucun fichier settings.gradle trouve."
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$PROJECT_FILE")
           echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
           echo "Projet trouve : $PROJECT_DIR"
 
