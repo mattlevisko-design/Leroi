@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gem, PlusCircle, Swords, Trophy, User } from 'lucide-react';
+import { Crosshair, Crown, Home, ShieldCheck, Swords, Trophy, User } from 'lucide-react';
 import type { ActiveSection } from './Header';
 
 interface BottomNavBarProps {
@@ -8,14 +8,16 @@ interface BottomNavBarProps {
 }
 
 const BOTTOM_ITEMS: {
-  id: Exclude<ActiveSection, 'admin' | 'primeshop'>;
+  id: Exclude<ActiveSection, 'admin'>;
   label: string;
   Icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'diamonds', label: 'Boutique', Icon: Gem },
-  { id: 'accounts', label: 'Publier', Icon: PlusCircle },
+  { id: 'diamonds', label: 'Accueil', Icon: Home },
+  { id: 'accounts', label: 'Comptes', Icon: ShieldCheck },
+  { id: 'sensi', label: 'Sensi IA', Icon: Crosshair },
   { id: 'tournaments', label: 'Tournois', Icon: Swords },
-  { id: 'leaderboard', label: 'Classement', Icon: Trophy },
+  { id: 'leaderboard', label: 'Top', Icon: Trophy },
+  { id: 'primeshop', label: 'Prime', Icon: Crown },
   { id: 'profile', label: 'Profil', Icon: User },
 ];
 
@@ -23,31 +25,22 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({ activeSection, onNav
   return (
     <nav
       aria-label="Navigation principale"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-1rem)]"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-400/20 bg-[#0B0F1A]/95 backdrop-blur-md"
     >
-      <div className="kg-panel rounded-2xl px-1.5 sm:px-2 py-1.5 flex items-center gap-1 sm:gap-1.5 border border-slate-400/25 bg-[#12192B]/95 backdrop-blur-md shadow-2xl overflow-x-auto">
+      <div className="max-w-2xl mx-auto grid grid-cols-7 gap-0.5 p-1.5">
         {BOTTOM_ITEMS.map(({ id, label, Icon }) => {
-          const isActive =
-            activeSection === id || (id === 'diamonds' && activeSection === 'primeshop');
+          const isActive = activeSection === id;
           return (
             <button
               key={id}
               type="button"
               onClick={() => onNavigate(id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`kg-btn-tactile group flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
-                isActive
-                  ? id === 'accounts' || id === 'tournaments'
-                    ? 'bg-gradient-to-r from-[#FF6B00] to-[#FF9500] text-[#0B0F1A] shadow-md'
-                    : 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8] text-white shadow-md'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              className={`min-w-0 flex flex-col items-center gap-1 py-2 rounded-xl text-[10px] font-semibold whitespace-nowrap cursor-pointer ${
+                isActive ? 'bg-[#2563EB]/20 text-[#38BDF8]' : 'text-slate-400 hover:text-white'
               }`}
             >
-              <Icon
-                className={`w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110 ${
-                  isActive ? '' : 'text-[#38BDF8]'
-                }`}
-              />
+              <Icon className="w-5 h-5 shrink-0" />
               <span>{label}</span>
             </button>
           );
