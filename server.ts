@@ -452,6 +452,76 @@ async function startServer() {
   });
 
   // Verify Free Fire Player ID -> lookup external gateway (if configured) or persistent verified registry
+  // Limite simple par IP pour protéger le quota Gemini
+  const aiHits = new Map<string, number[]>();
+  const aiLimited = (ip: string) => {
+    const now = Date.now();
+    const recent = (aiHits.get(ip) || []).filter((t) => now - t < 60_000);
+    recent.push(now);
+    aiHits.set(ip, recent);
+    return recent.length > 10;
+  };
+
+  app.post('/api/drk-chat', async (req, res) => {
+    if (aiLimited(req.ip || '')) return res.status(429).json({ error: 'Trop de messages, patiente une minute.' });
+    const { messages, context } = req.body || {};
+    if (!process.env.GEMINI_API_KEY || !Array.isArray(messages) || !messages.length) {
+      return res.status(503).json({ error: 'Assistant indisponible pour le moment.' });
+    }
+    try {
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: messages.slice(-10).map((m: { role?: string; text?: string }) => ({
+          role: m.role === 'model' ? 'model' : 'user',
+          parts: [{ text: String(m.text || '').slice(0, 1000) }],
+        })),
+        config: {
+          systemInstruction:
+            "Tu es DRK, l'assistant de Leroi Store (diamants Free Fire, comptes, tournois, programme Prime). " +
+            'Réponds en français, brièvement, en tutoyant. Utilise uniquement les données ci-dessous ; ' +
+            "si tu ne sais pas, renvoie vers le support. Ne promets ni remboursement ni livraison.\nDonnées : " +
+            String(context || '').slice(0, 12000),
+        },
+      });
+      return res.json({ reply: response.text });
+    } catch (err) {
+      console.error('DRK', err);
+      return res.status(502).json({ error: 'Assistant indisponible pour le moment.' });
+    }
+  });
+
+  app.post('/api/sensi', async (req, res) => {
+    if (aiLimited(req.ip || '')) return res.status(429).json({ error: 'Trop de demandes, patiente une minute.' });
+    if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: 'IA non configurée.' });
+    const profile = ['phone', 'ram', 'fingers', 'style', 'weapon']
+      .map((k) => `${k}: ${String(req.body?.[k] || '').slice(0, 60)}`)
+      .join(', ');
+    const numbers = ['general', 'redDot', 'x2', 'x4', 'sniper', 'freeLook', 'dpi', 'fireButton'];
+    try {
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: `Propose des réglages de sensibilité Free Fire (0 à 200), un DPI, une taille de bouton de tir en % et 3 conseils courts en français pour : ${profile}`,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              ...Object.fromEntries(numbers.map((n) => [n, { type: Type.INTEGER }])),
+              tips: { type: Type.ARRAY, items: { type: Type.STRING } },
+            },
+            required: [...numbers, 'tips'],
+          },
+        },
+      });
+      return res.json(JSON.parse(response.text || ''));
+    } catch (err) {
+      console.error('SENSI', err);
+      return res.status(502).json({ error: 'Génération impossible. Réessaie.' });
+    }
+  });
+
   app.post('/api/verify-player', async (req, res) => {
     try {
       const { uid, region } = req.body as { uid?: string; region?: string };

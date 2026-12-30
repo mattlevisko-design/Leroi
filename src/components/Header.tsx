@@ -8,6 +8,7 @@ export type ActiveSection =
   | 'accounts'
   | 'tournaments'
   | 'primeshop'
+  | 'sensi'
   | 'leaderboard'
   | 'profile'
   | 'admin';

@@ -58,6 +58,8 @@ import { PrimeShopSection } from './components/PrimeShopSection';
 import { LeaderboardSection } from './components/LeaderboardSection';
 import { UserProfileSection } from './components/UserProfileSection';
 import { AdminPortal } from './components/AdminPortal';
+import { SensiSection } from './components/SensiSection';
+import { DrkChat } from './components/DrkChat';
 import { CartDrawer } from './components/CartDrawer';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PrimeDiamondLogo } from './components/PrimeDiamondLogo';
@@ -587,6 +589,8 @@ export default function App() {
             />
           )}
 
+          {activeSection === 'sensi' && <SensiSection />}
+
           {activeSection === 'leaderboard' && (
             <LeaderboardSection
               entries={leaderboard}
@@ -686,6 +690,15 @@ export default function App() {
             setCartOpen(false);
             navigateTo('tournaments');
           }}
+        />
+        <DrkChat
+          context={JSON.stringify({
+            support: settings.contactEmail,
+            devise: settings.currencySymbol,
+            packs,
+            tournois: tournaments,
+            prime: primeShopConfig,
+          }).slice(0, 12000)}
         />
         <OfflineIndicator />
       </div>
